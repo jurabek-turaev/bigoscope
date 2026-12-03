@@ -1,5 +1,7 @@
 import argparse
+import sys
 from importlib.metadata import version
+from pathlib import Path
 
 
 def main() -> None:
@@ -12,4 +14,22 @@ def main() -> None:
         action="version",
         version=f"%(prog)s {version('bigometer')}",
     )
-    parser.parse_args()
+    
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    analyze = subparsers.add_parser(
+        "analyze",
+        help="analyze a Python file without running it",
+    )
+    analyze.add_argument("path", help="path to a .py file")
+
+    args = parser.parse_args()
+
+    if args.command == "analyze":
+        path = Path(args.path)
+        if not path.is_file():
+            print(f"error: file not found: {path}", file=sys.stderr)
+            sys.exit(1)
+
+        source = path.read_text(encoding="utf-8")
+        print(f"Analyzing: {path} ({len(source.splitlines())} lines)")
