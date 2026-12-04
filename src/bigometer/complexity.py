@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, order=True)
 class Complexity:
     n_power: int = 0
     log_power: int = 0
@@ -22,3 +22,13 @@ class Complexity:
             parts.append(f"log^{self.log_power} n")
 
         return f"O({' '.join(parts)})"
+
+    def __mul__(self, other: "Complexity") -> "Complexity":
+        return Complexity(
+            n_power=self.n_power + other.n_power,
+            log_power=self.log_power + other.log_power,
+        )
+
+    def __add__(self, other: "Complexity") -> "Complexity":
+        return max(self, other)
+

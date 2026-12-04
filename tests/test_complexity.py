@@ -1,0 +1,21 @@
+from bigometer.complexity import Complexity
+
+ONE = Complexity()
+LOG = Complexity(0, 1)
+N = Complexity(1, 0)
+
+def test_str() -> None:
+    assert str(ONE) == "O(1)"
+    assert str(N * LOG) == "O(n log n)"
+    assert str(N * N) == "O(n^2)"
+
+
+def test_nested_code_multiplies() -> None:
+    assert N * N == Complexity(2, 0)
+    assert ONE * N == N
+
+
+def test_sequential_code_keeps_the_largest() -> None:
+    assert N + N == N
+    assert N + N * N == N * N
+    assert N > Complexity(0, 3)
