@@ -3,8 +3,10 @@ name = "bigometer"
 version = "0.1.0"
 description = "Estimate Big O complexity of Python code - and learn why"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
-    { name = "jurabek-turaev", email = "torayevjorabek833@gmail.com" }
+    { name = "jurabek-turaev" }
 ]
 requires-python = ">=3.10"
 dependencies = []
