@@ -4,7 +4,7 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
-from bigometer.static.analyzer import analyze
+from bigometer.static.analyzer import analyze_functions
 
 
 def main() -> None:
@@ -36,5 +36,6 @@ def main() -> None:
 
         source = path.read_text(encoding="utf-8")
         tree = ast.parse(source, filename=str(path))
-        print(f"{path}: {analyze(tree)}")
+        for name, complexity in analyze_functions(tree):
+            print(f"def {name}  ->  {complexity}")
 
