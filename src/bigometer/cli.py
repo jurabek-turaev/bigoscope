@@ -1,7 +1,10 @@
 import argparse
+import ast
 import sys
 from importlib.metadata import version
 from pathlib import Path
+
+from bigometer.static.analyzer import analyze
 
 
 def main() -> None:
@@ -17,11 +20,11 @@ def main() -> None:
     
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    analyze = subparsers.add_parser(
+    analyze_parser = subparsers.add_parser(
         "analyze",
         help="analyze a Python file without running it",
     )
-    analyze.add_argument("path", help="path to a .py file")
+    analyze_parser.add_argument("path", help="path to a .py file")
 
     args = parser.parse_args()
 
@@ -32,5 +35,6 @@ def main() -> None:
             sys.exit(1)
 
         source = path.read_text(encoding="utf-8")
-        print(f"Analyzing: {path} ({len(source.splitlines())} lines)")
+        tree = ast.parse(source, filename=str(path))
+        print(f"{path}: {analyze(tree)}")
 
