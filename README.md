@@ -8,7 +8,7 @@ Estimate the Big O complexity of Python code — and learn why.
 ## Install
 
 ```bash
-pip install bigometer
+pip install big-o-meter
 ```
 
 ## Usage

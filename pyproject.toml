@@ -1,5 +1,5 @@
 [project]
-name = "bigometer"
+name = "big-o-meter"
 version = "0.1.0"
 description = "Estimate Big O complexity of Python code - and learn why"
 readme = "README.md"
@@ -22,3 +22,6 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.uv.build-backend]
+module-name = "bigometer"

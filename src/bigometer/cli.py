@@ -15,7 +15,7 @@ def main() -> None:
     parser.add_argument(
         "--version",
         action="version",
-        version=f"%(prog)s {version('bigometer')}",
+        version=f"%(prog)s {version('big-o-meter')}",
     )
     
     subparsers = parser.add_subparsers(dest="command", required=True)
