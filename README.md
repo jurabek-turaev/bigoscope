@@ -1,4 +1,4 @@
-# bigometer
+# bigoscope
 
 Estimate the Big O complexity of Python code — and learn why.
 
@@ -8,13 +8,13 @@ Estimate the Big O complexity of Python code — and learn why.
 ## Install
 
 ```bash
-pip install big-o-meter
+pip install bigoscope
 ```
 
 ## Usage
 
 ```bash
-bigometer analyze my_code.py
+bigoscope analyze my_code.py
 ```
 
 Example:
@@ -31,13 +31,13 @@ def find_pairs(nums):
 ```
 
 ```
-$ bigometer analyze my_code.py
+$ bigoscope analyze my_code.py
 def find_pairs  ->  O(n^2)
 ```
 
 ## How it works
 
-bigometer reads your code **without running it** (using Python's `ast`
+bigoscope reads your code **without running it** (using Python's `ast`
 module) and applies two rules:
 
 - **Sequential code — keep the largest:** `O(n) + O(n^2) = O(n^2)`

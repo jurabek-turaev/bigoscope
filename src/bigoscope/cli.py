@@ -4,18 +4,18 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
-from bigometer.static.analyzer import analyze_functions
+from bigoscope.static.analyzer import analyze_functions
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        prog="bigometer",
+        prog="bigoscope",
         description="Estimate Big O complexity of Python code - and learn why",
     )
     parser.add_argument(
         "--version",
         action="version",
-        version=f"%(prog)s {version('big-o-meter')}",
+        version=f"%(prog)s {version('bigoscope')}",
     )
     
     subparsers = parser.add_subparsers(dest="command", required=True)

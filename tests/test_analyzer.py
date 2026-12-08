@@ -1,7 +1,7 @@
 import ast
 import textwrap
 import pytest
-from bigometer.static.analyzer import analyze
+from bigoscope.static.analyzer import analyze
 
 def complexity_of(code: str) -> str:
     tree = ast.parse(textwrap.dedent(code))

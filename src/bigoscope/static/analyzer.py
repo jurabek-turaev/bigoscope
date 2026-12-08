@@ -1,7 +1,7 @@
 
 import ast
 
-from bigometer.complexity import Complexity
+from bigoscope.complexity import Complexity
 
 O1 = Complexity()
 N = Complexity(1, 0)

@@ -1,5 +1,5 @@
 [project]
-name = "big-o-meter"
+name = "bigoscope"
 version = "0.1.0"
 description = "Estimate Big O complexity of Python code - and learn why"
 readme = "README.md"
@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-bigometer = "bigometer.cli:main"
+bigoscope = "bigoscope.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
@@ -22,9 +22,6 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
-
-[tool.uv.build-backend]
-module-name = "bigometer"
 
 [[tool.uv.index]]
 name = "testpypi"

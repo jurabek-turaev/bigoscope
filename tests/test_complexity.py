@@ -1,4 +1,4 @@
-from bigometer.complexity import Complexity
+from bigoscope.complexity import Complexity
 
 ONE = Complexity()
 LOG = Complexity(0, 1)
