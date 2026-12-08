@@ -11,6 +11,11 @@ authors = [
 requires-python = ">=3.10"
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/jurabek-turaev/bigoscope"
+Repository = "https://github.com/jurabek-turaev/bigoscope"
+Issues = "https://github.com/jurabek-turaev/bigoscope/issues"
+
 [project.scripts]
 bigoscope = "bigoscope.cli:main"
 
