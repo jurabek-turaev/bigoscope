@@ -35,7 +35,11 @@ def main() -> None:
             sys.exit(1)
 
         source = path.read_text(encoding="utf-8")
-        tree = ast.parse(source, filename=str(path))
+        try:
+            tree = ast.parse(source, filename=str(path))
+        except SyntaxError as error:
+            print(f"error: {path}:{error.lineno}: {error.msg}", file=sys.stderr)
+            sys.exit(1)
         for name, complexity in analyze_functions(tree):
             print(f"def {name}  ->  {complexity}")
 
