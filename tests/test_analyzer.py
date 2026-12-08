@@ -1,0 +1,63 @@
+import ast
+import textwrap
+import pytest
+from bigometer.static.analyzer import analyze
+
+def complexity_of(code: str) -> str:
+    tree = ast.parse(textwrap.dedent(code))
+    return str(analyze(tree))
+
+
+CASES = [
+    pytest.param("x = 1", "O(1)", id="assignment"),
+    pytest.param(
+        """
+        for i in range(n):
+            x = i
+        """,
+        "O(n)",
+        id="single-loop",
+    ),
+    pytest.param(
+        """
+        for i in range(n):
+            for j in range(n):
+                x = 1
+        """,
+        "O(n^2)",
+        id="nested-loops",
+    ),
+    pytest.param(
+        """
+        for i in range(n):
+            for j in range(n):
+                for k in range(n):
+                    x = 1
+        """,
+        "O(n^3)",
+        id="triple-nested",
+    ),
+    pytest.param(
+        """
+        for i in range(n):
+            x = 1
+        for j in range(n):
+            x = 1
+        """,
+        "O(n)",
+        id="sequential-loops",
+    ),
+    pytest.param(
+        """
+        for i in range(5):
+            for j in range(n):
+                x = 1
+        """,
+        "O(n)",
+        id="constant-outer-loop",
+    ),
+]
+
+@pytest.mark.parametrize(("code", "expected"), CASES)
+def test_analyze(code: str, expected: str) -> None:
+    assert complexity_of(code) == expected

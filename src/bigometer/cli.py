@@ -33,3 +33,4 @@ def main() -> None:
 
         source = path.read_text(encoding="utf-8")
         print(f"Analyzing: {path} ({len(source.splitlines())} lines)")
+
