@@ -1,6 +1,6 @@
 [project]
 name = "bigoscope"
-version = "0.1.0"
+version = "0.1.1"
 description = "Estimate Big O complexity of Python code - and learn why"
 readme = "README.md"
 license = "MIT"
