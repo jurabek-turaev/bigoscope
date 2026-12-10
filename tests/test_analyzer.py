@@ -56,6 +56,40 @@ CASES = [
         "O(n)",
         id="constant-outer-loop",
     ),
+    pytest.param(
+        """
+        while n > 1:
+            n //= 2
+            steps += 1
+        """,
+        "O(log n)",
+        id="while-halving",
+    ),
+    pytest.param(
+        """
+        while i < n:
+            i += 1
+        """,
+        "O(n)",
+        id="while-linear",
+    ),
+    pytest.param(
+        """
+        while i < n:
+            i *= 2
+        """,
+        "O(log n)",
+        id="while-doubling",
+    ),
+    pytest.param(
+        """
+        for x in items:
+            while n > 1:
+                n //= 2
+        """,
+        "O(n log n)",
+        id="for-with-halving-while",
+    ),
 ]
 
 @pytest.mark.parametrize(("code", "expected"), CASES)
