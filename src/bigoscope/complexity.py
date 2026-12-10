@@ -32,3 +32,8 @@ class Complexity:
     def __add__(self, other: "Complexity") -> "Complexity":
         return max(self, other)
 
+
+O1 = Complexity()
+N = Complexity(1, 0)
+LOG = Complexity(0, 1)
+N_LOG_N = Complexity(1, 1)

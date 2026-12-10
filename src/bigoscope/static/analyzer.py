@@ -1,10 +1,7 @@
 import ast
 
-from bigoscope.complexity import Complexity
+from bigoscope.complexity import Complexity, LOG, N, O1
 
-O1 = Complexity()
-N = Complexity(1, 0)
-LOG = Complexity(0, 1)
 LINEAR_OPS = (ast.Add, ast.Sub)
 LOG_OPS = (ast.Mult, ast.Div, ast.FloorDiv, ast.RShift, ast.LShift)
 
