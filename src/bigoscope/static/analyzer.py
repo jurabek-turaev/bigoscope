@@ -1,6 +1,8 @@
 import ast
 
 from bigoscope.complexity import Complexity, LOG, N, O1
+from bigoscope.static.builtins_table import FUNCTION_COSTS, METHOD_COSTS
+
 
 LINEAR_OPS = (ast.Add, ast.Sub)
 LOG_OPS = (ast.Mult, ast.Div, ast.FloorDiv, ast.RShift, ast.LShift)
@@ -44,6 +46,15 @@ def while_count(node: ast.While) -> Complexity:
     return N
 
 
+def call_cost(node: ast.Call) -> Complexity:
+    """Cost of the call itself, not counting its arguments."""
+    if isinstance(node.func, ast.Name):
+        return FUNCTION_COSTS.get(node.func.id, O1)
+    if isinstance(node.func, ast.Attribute):
+        return METHOD_COSTS.get(node.func.attr, O1)
+    return O1
+
+
 def analyze(node: ast.AST) -> Complexity:
     total = O1
     for child in ast.iter_child_nodes(node):
@@ -53,6 +64,8 @@ def analyze(node: ast.AST) -> Complexity:
         return loop_count(node.iter) * total
     if isinstance(node, ast.While):
         return while_count(node) * total
+    if isinstance(node, ast.Call):
+        return call_cost(node) + total
     return total
 
 
