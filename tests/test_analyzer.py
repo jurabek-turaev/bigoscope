@@ -90,6 +90,22 @@ CASES = [
         "O(n log n)",
         id="for-with-halving-while",
     ),
+    pytest.param("sorted(xs)", "O(n log n)", id="sorted-call"),
+    pytest.param("xs.sort()", "O(n log n)", id="sorted-method"),
+    pytest.param("xs.append(1)", "O(1)", id="append-is-constant"),
+    pytest.param("print(xs)", "O(1)", id="unknown-call"),
+    pytest.param("sum(sorted(xs))", "O(n log n)", id="nested-calls-add"),
+    pytest.param("x in xs", "O(n)", id="in-list"),
+    pytest.param("x not in xs", "O(n)", id="not-in-list"),
+    pytest.param("i < n", "O(1)", id="plain-compare"),
+    pytest.param(
+        """
+        for y in ys:
+            xs.index(y)
+        """,
+        "O(n^2)",
+        id="method-in-loop"
+    ),
 ]
 
 @pytest.mark.parametrize(("code", "expected"), CASES)
