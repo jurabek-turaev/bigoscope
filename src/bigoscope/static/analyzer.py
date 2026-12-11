@@ -6,6 +6,7 @@ from bigoscope.static.builtins_table import FUNCTION_COSTS, METHOD_COSTS
 
 LINEAR_OPS = (ast.Add, ast.Sub)
 LOG_OPS = (ast.Mult, ast.Div, ast.FloorDiv, ast.RShift, ast.LShift)
+MEMBERSHIP_OPS = (ast.In, ast.NotIn)
 
 
 def is_constant_range(iter_node: ast.expr) -> bool:
@@ -55,6 +56,13 @@ def call_cost(node: ast.Call) -> Complexity:
     return O1
 
 
+def compare_cost(node: ast.Compare) -> Complexity:
+    """`x in xs` scans xs. We can't know its type, so assume a list: O(n)."""
+    if any(isinstance(op, MEMBERSHIP_OPS) for op in node.ops):
+        return N
+    return O1
+
+
 def analyze(node: ast.AST) -> Complexity:
     total = O1
     for child in ast.iter_child_nodes(node):
@@ -66,6 +74,8 @@ def analyze(node: ast.AST) -> Complexity:
         return while_count(node) * total
     if isinstance(node, ast.Call):
         return call_cost(node) + total
+    if isinstance(node, ast.Compare):
+        return compare_cost(node) + total
     return total
 
 
