@@ -1,7 +1,10 @@
 import ast
 import textwrap
+
 import pytest
+
 from bigoscope.static.analyzer import analyze
+
 
 def complexity_of(code: str) -> str:
     tree = ast.parse(textwrap.dedent(code))
@@ -104,9 +107,18 @@ CASES = [
             xs.index(y)
         """,
         "O(n^2)",
-        id="method-in-loop"
+        id="method-in-loop",
+    ),
+    pytest.param(
+        """
+        for y in sorted(xs):
+            print(y)
+        """,
+        "O(n log n)",
+        id="expensive-iter-runs-once",
     ),
 ]
+
 
 @pytest.mark.parametrize(("code", "expected"), CASES)
 def test_analyze(code: str, expected: str) -> None:

@@ -4,6 +4,7 @@ ONE = Complexity()
 LOG = Complexity(0, 1)
 N = Complexity(1, 0)
 
+
 def test_str() -> None:
     assert str(ONE) == "O(1)"
     assert str(N * LOG) == "O(n log n)"

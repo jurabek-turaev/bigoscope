@@ -17,7 +17,7 @@ def main() -> None:
         action="version",
         version=f"%(prog)s {version('bigoscope')}",
     )
-    
+
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     analyze_parser = subparsers.add_parser(
@@ -42,4 +42,3 @@ def main() -> None:
             sys.exit(1)
         for name, complexity in analyze_functions(tree):
             print(f"def {name}  ->  {complexity}")
-

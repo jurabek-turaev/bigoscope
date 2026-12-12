@@ -1,8 +1,7 @@
 import ast
 
-from bigoscope.complexity import Complexity, LOG, N, O1
+from bigoscope.complexity import LOG, O1, Complexity, N
 from bigoscope.static.builtins_table import FUNCTION_COSTS, METHOD_COSTS
-
 
 LINEAR_OPS = (ast.Add, ast.Sub)
 LOG_OPS = (ast.Mult, ast.Div, ast.FloorDiv, ast.RShift, ast.LShift)
@@ -64,12 +63,17 @@ def compare_cost(node: ast.Compare) -> Complexity:
 
 
 def analyze(node: ast.AST) -> Complexity:
+    if isinstance(node, ast.For):
+        body = O1
+        for stmt in node.body:
+            body = body + analyze(stmt)
+        return analyze(node.iter) + loop_count(node.iter) * body
+
     total = O1
+
     for child in ast.iter_child_nodes(node):
         total = total + analyze(child)
 
-    if isinstance(node, ast.For):
-        return loop_count(node.iter) * total
     if isinstance(node, ast.While):
         return while_count(node) * total
     if isinstance(node, ast.Call):

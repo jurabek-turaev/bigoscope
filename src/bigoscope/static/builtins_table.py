@@ -1,5 +1,4 @@
-from bigoscope.complexity import N, N_LOG_N, O1, Complexity
-
+from bigoscope.complexity import N_LOG_N, O1, Complexity, N
 
 # Plain function calls: sorted(x), sum(x), ...
 FUNCTION_COSTS: dict[str, Complexity] = {
