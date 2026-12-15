@@ -4,6 +4,8 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
+from bigoscope.dynamic.loader import load_function, takes_one_argument
+from bigoscope.dynamic.measure import measure
 from bigoscope.static.analyzer import analyze_functions
 
 
@@ -26,6 +28,13 @@ def main() -> None:
     )
     analyze_parser.add_argument("path", help="path to a .py file")
 
+    measure_parser = subparsers.add_parser(
+        "measure",
+        help="run a function on growing lists and time it",
+    )
+    measure_parser.add_argument("path", help="path to a .py file")
+    measure_parser.add_argument("function", help="name of a function that takes a list")
+
     args = parser.parse_args()
 
     if args.command == "analyze":
@@ -42,3 +51,18 @@ def main() -> None:
             sys.exit(1)
         for name, complexity in analyze_functions(tree):
             print(f"def {name}  ->  {complexity}")
+
+    if args.command == "measure":
+        path = Path(args.path)
+        if not path.is_file():
+            print(f"error: file not found: {path}", file=sys.stderr)
+            sys.exit(1)
+        try:
+            func = load_function(path, args.function)
+        except AttributeError:
+            print(f"error: no function {args.function!r} in {path}", file=sys.stderr)
+            sys.exit(1)
+        if not takes_one_argument(func):
+            print(f"error: {args.function!r} must take exactly one argument (a list)", file=sys.stderr)
+            sys.exit(1)
+        print(f"def {args.function}  ->  {measure(func)}  (measured)")

@@ -1,3 +1,4 @@
+import inspect
 import importlib.util
 from collections.abc import Callable
 from pathlib import Path
@@ -11,3 +12,11 @@ def load_function(path: Path, name: str) -> Callable[[Any], Any]:
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return getattr(module, name)
+
+
+def takes_one_argument(func: Callable[..., Any]):
+    try:
+        inspect.signature(func).bind(None)
+    except TypeError:
+        return False
+    return True
