@@ -1,3 +1,4 @@
+import math
 from dataclasses import dataclass
 
 
@@ -31,6 +32,9 @@ class Complexity:
 
     def __add__(self, other: "Complexity") -> "Complexity":
         return max(self, other)
+
+    def evaluate(self, n: int) -> float:
+        return n**self.n_power * math.log2(n) ** self.log_power
 
 
 O1 = Complexity()
