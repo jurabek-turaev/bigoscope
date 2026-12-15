@@ -6,9 +6,21 @@ from bigoscope.dynamic.fit import best_fit
 from bigoscope.dynamic.inputs import make_list
 from bigoscope.dynamic.timer import time_call
 
-SIZES = [1000, 2000, 4000, 8000]
 
-
-def measure(func: Callable[[Any], Any], sizes: list[int]) -> Complexity:
-    times = [time_call(func, make_list(n)) for n in sizes]
-    return best_fit(sizes, times)
+def measure(
+    func: Callable[[Any], Any],
+    start: int = 16,
+    limit: float = 0.05,
+    max_size: int = 16000,
+) -> Complexity:
+    sizes: list[int] = []
+    times: list[float] = []
+    n = start
+    while n <= max_size:
+        elapsed = time_call(func, make_list(n))
+        sizes.append(n)
+        times.append(elapsed)
+        if elapsed > limit:
+            break
+        n *= 2
+    return best_fit(sizes[-4:], times[-4:])
