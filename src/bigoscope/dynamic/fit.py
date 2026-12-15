@@ -9,4 +9,6 @@ def spread(complexity: Complexity, sizes: list[int], times: list[float]) -> floa
 
 
 def best_fit(sizes: list[int], times: list[float]) -> Complexity:
+    if len(sizes) < 2:
+        raise ValueError("need at least two sizes to see growth")
     return min(CANDIDATES, key=lambda c: spread(c, sizes, times))
