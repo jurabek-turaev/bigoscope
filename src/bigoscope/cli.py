@@ -9,6 +9,18 @@ from bigoscope.dynamic.measure import measure
 from bigoscope.static.analyzer import analyze_functions
 
 
+def read_tree(path: Path) -> ast.Module:
+    if not path.is_file():
+        print(f"error: file not found: {path}", file=sys.stderr)
+        sys.exit(1)
+    source = path.read_text(encoding="utf-8")
+    try:
+        return ast.parse(source, filename=str(path))
+    except SyntaxError as e:
+        print(f"error: {path}:{e.lineno}: {e.msg}", file=sys.stderr)
+        sys.exit(1)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         prog="bigoscope",
@@ -38,25 +50,13 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.command == "analyze":
-        path = Path(args.path)
-        if not path.is_file():
-            print(f"error: file not found: {path}", file=sys.stderr)
-            sys.exit(1)
-
-        source = path.read_text(encoding="utf-8")
-        try:
-            tree = ast.parse(source, filename=str(path))
-        except SyntaxError as error:
-            print(f"error: {path}:{error.lineno}: {error.msg}", file=sys.stderr)
-            sys.exit(1)
+        tree = read_tree(Path(args.path))
         for name, complexity in analyze_functions(tree):
             print(f"def {name}  ->  {complexity}")
 
     if args.command == "measure":
         path = Path(args.path)
-        if not path.is_file():
-            print(f"error: file not found: {path}", file=sys.stderr)
-            sys.exit(1)
+        tree = read_tree(path)
         try:
             func = load_function(path, args.function)
         except AttributeError:
