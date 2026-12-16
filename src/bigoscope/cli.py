@@ -65,4 +65,11 @@ def main() -> None:
         if not takes_one_argument(func):
             print(f"error: {args.function!r} must take exactly one argument (a list)", file=sys.stderr)
             sys.exit(1)
-        print(f"def {args.function}  ->  {measure(func)}  (measured)")
+        static = dict(analyze_functions(tree)).get(args.function)
+        static_text = str(static) if static is not None else "unknown"
+        measured = measure(func)
+        print(f"def {args.function}")
+        print(f"  static:    {static_text}")
+        print(f"  measured:  {measured}")
+        if static is not None and static != measured:
+            print("  note: the two estimates differ")
