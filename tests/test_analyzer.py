@@ -86,6 +86,14 @@ CASES = [
     ),
     pytest.param(
         """
+        while n > 1:
+            n = n // 2
+        """,
+        "O(log n)",
+        id="while-halving-assign",
+    ),
+    pytest.param(
+        """
         for x in items:
             while n > 1:
                 n //= 2

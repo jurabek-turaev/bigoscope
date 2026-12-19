@@ -30,19 +30,36 @@ def names_in(expr: ast.expr) -> set[str]:
     return {node.id for node in ast.walk(expr) if isinstance(node, ast.Name)}
 
 
+def update_op(stmt: ast.stmt, loop_vars: set[str]) -> ast.operator | None:
+    """Operator of `i //= 2` or `i = i // 2` when i is a loop variable."""
+    if (
+        isinstance(stmt, ast.AugAssign)
+        and isinstance(stmt.target, ast.Name)
+        and stmt.target.id in loop_vars
+    ):
+        return stmt.op
+    if (
+        isinstance(stmt, ast.Assign)
+        and len(stmt.targets) == 1
+        and isinstance(stmt.targets[0], ast.Name)
+        and stmt.targets[0].id in loop_vars
+        and isinstance(stmt.value, ast.BinOp)
+        and isinstance(stmt.value.left, ast.Name)
+        and stmt.value.left.id == stmt.targets[0].id
+    ):
+        return stmt.value.op
+    return None
+
+
 def while_count(node: ast.While) -> Complexity:
     """How many times does `while <test>: <body>` run?"""
     loop_vars = names_in(node.test)
     for stmt in node.body:
-        if (
-            isinstance(stmt, ast.AugAssign)
-            and isinstance(stmt.target, ast.Name)
-            and stmt.target.id in loop_vars
-        ):
-            if isinstance(stmt.op, LOG_OPS):
-                return LOG
-            if isinstance(stmt.op, LINEAR_OPS):
-                return N
+        op = update_op(stmt, loop_vars)
+        if isinstance(op, LOG_OPS):
+            return LOG
+        if isinstance(op, LINEAR_OPS):
+            return N
     return N
 
 
