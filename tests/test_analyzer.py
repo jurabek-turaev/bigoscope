@@ -94,6 +94,14 @@ CASES = [
     ),
     pytest.param(
         """
+        while n > 1:
+            n = m // 2
+        """,
+        "O(n)",
+        id="while-assign-other-var",
+    ),
+    pytest.param(
+        """
         for x in items:
             while n > 1:
                 n //= 2
